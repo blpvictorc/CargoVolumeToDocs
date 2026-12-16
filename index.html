@@ -2578,6 +2578,8 @@ async function exportWorkbook() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const totalContainers = filteredShipments.reduce((sum, s) => sum + ((s.containers && s.containers.length) || 0), 0) || filteredShipments.length || 1;
+    window.SSTracker?.complete('T05', totalContainers);
   } catch (error) {
     console.error(error);
     alert(`Unable to create the Excel output: ${error.message}`);
@@ -2593,5 +2595,6 @@ function resetAll() {
   }
 }
 </script>
+<script src="https://blpvictorc.github.io/ssfrontpage/tracker.js"></script>
 </body>
 </html>
